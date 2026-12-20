@@ -1,326 +1,380 @@
 <!doctype html>
+<html lang="uz">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">title>Oltinkolliklar</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2D52">
+<title>Oltinkolliklar</title>
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f8fafc;
-    --border: #e2e8f0;
-    --fg: #0f172a;
-    --muted: #64748b;
-    --brand: #0369a1;
-    --brand-fg: #ffffff;
-    --accent: #f59e0b;
-    --accent-fg: #0f172a;
-    --hero: #0f172a;
-    --hero-fg: #ffffff;
-    --hero-muted: #cbd5e1;
-    --hero-eyebrow: #38bdf8;
-    --chip-border: #334155;
-    --band: #0369a1;
-    --foot: #0f172a;
-    --foot-fg: #cbd5e1;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #F4F7FB; --card: #FFFFFF; --line: #DDE5F0; --fg: #0F2D52; --muted: #4A5F7A;
+    --soft: #6B7C93; --ico: #E6EEF9; --blue: #1F6FEB; --navy: #0F2D52; --green: #1E9E5A;
+    --amber: #B45309; --amber-bg: #FEF3C7;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b1220; --surface: #111a2e; --border: #1e2b45; --fg: #f1f5f9; --muted: #94a3b8;
-      --brand: #38bdf8; --brand-fg: #06223a; --hero: #070d1a; --band: #075985; --foot: #070d1a;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b1220; --surface: #111a2e; --border: #1e2b45; --fg: #f1f5f9; --muted: #94a3b8;
-    --brand: #38bdf8; --brand-fg: #06223a; --hero: #070d1a; --band: #075985; --foot: #070d1a;
-    color-scheme: dark;
-  }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html, body { margin: 0; background: var(--bg); }
   body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font-family: var(--sans); font-size: 16px; line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-    z-index: 30; background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--fg); font-size: 15px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased; padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .wrap {
-    max-width: 1080px; margin: 0 auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-  .top {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-    background: var(--bg); border-bottom: 1px solid var(--border);
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-  .logo svg { width: 28px; height: 32px; flex: none; }
-  nav { display: flex; align-items: center; gap: 22px; }
-  nav a.link { font-size: 14px; font-weight: 500; }
-  nav a.link:hover { color: var(--brand); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px;
-    background: var(--brand); color: var(--brand-fg);
-  }
-  .btn:hover { filter: brightness(1.08); }
-  .btn.amber { background: var(--accent); color: var(--accent-fg); padding: 0 24px; font-size: 15px; font-weight: 700; }
-  .btn.white { background: #fff; color: #0f172a; padding: 14px 22px; font-size: 15px; }
+  .app { max-width: 480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .demo { background: var(--amber-bg); color: var(--amber); font-size: 12px; line-height: 1.4; padding: 8px 12px; text-align: center; border-radius: 0 0 12px 12px; margin: 0 -16px; }
 
-  .hero {
-    background: var(--hero); color: var(--hero-fg);
-    margin-top: 0;
-  }
-  .hero .wrap { padding-block: 64px 56px; }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--hero-eyebrow); margin: 0 0 18px; }
-  h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; max-width: 15em; }
-  .lead { margin: 18px 0 0; color: var(--hero-muted); font-size: 17px; max-width: 40em; }
-  .search { display: flex; gap: 12px; margin-top: 30px; max-width: 760px; }
-  .search input {
-    flex: 1; min-width: 0; height: 52px; border-radius: 12px; border: 0; padding: 0 18px;
-    font: inherit; font-size: 16px; background: #fff; color: #0f172a;
-  }
-  .search input::placeholder { color: #64748b; }
-  .search .btn { height: 52px; border-radius: 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .chip {
-    background: transparent; border: 1px solid var(--chip-border); color: var(--hero-fg);
-    border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 600;
-  }
-  .chip:hover { border-color: var(--hero-eyebrow); }
+  /* top */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 16px 0 8px; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 28px; height: 32px; flex: none; }
+  .brand b { font-size: 19px; font-weight: 700; display: block; line-height: 1.2; }
+  .brand small { font-size: 12px; color: var(--muted); }
+  .bell { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--card); font-weight: 600; }
+  .back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 12px 0 4px; font-size: 14px; font-weight: 600; color: var(--blue); }
 
-  section.block { padding-block: 56px; }
-  h2 { margin: 0 0 24px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .card {
-    text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
-    transition: border-color .15s, transform .15s;
-  }
-  .card:hover { border-color: var(--brand); transform: translateY(-2px); }
-  .card[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand) inset; }
-  .ico { width: 44px; height: 44px; border-radius: 10px; background: var(--brand); color: var(--brand-fg); display: grid; place-items: center; margin-bottom: 10px; }
-  .ico svg { width: 22px; height: 22px; }
-  .card h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.005em; }
-  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .search { width: 100%; height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); padding: 0 16px; font-size: 15px; outline: none; }
+  .search:focus { border-color: var(--blue); }
+  .hero { margin-top: 14px; background: var(--navy); color: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; min-height: 104px; }
+  .hero h1 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .hero p { margin: 6px 0 0; font-size: 13px; opacity: .85; }
+  .tag-sample { font-size: 11px; background: #fff; color: var(--navy); border-radius: 8px; padding: 4px 8px; font-weight: 600; white-space: nowrap; }
 
-  #results { margin-top: 28px; scroll-margin-top: 88px; }
-  .panel { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 22px; }
-  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
-  .panel-head h3 { margin: 0; font-size: 18px; font-weight: 700; }
-  .panel-head button { background: none; border: 0; color: var(--brand); font-weight: 600; font-size: 14px; padding: 0; }
-  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
-  .item b { display: block; font-size: 15px; }
-  .item span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .item .tel { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 20px; color: var(--brand); font-variant-numeric: tabular-nums; }
-  .item .tag { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px dashed var(--border); border-radius: 999px; padding: 2px 10px; }
-  .empty { margin: 0; color: var(--muted); }
-  .empty a { color: var(--brand); font-weight: 600; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; }
+  .head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .head a { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .page-title { margin: 6px 0 2px; font-size: 22px; font-weight: 700; }
+  .page-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 
-  .band { background: var(--band); color: #fff; }
-  .band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 44px; flex-wrap: wrap; }
-  .band h2 { color: #fff; margin: 0 0 6px; font-size: 26px; }
-  .band p { margin: 0; color: #e0f2fe; font-size: 15px; max-width: 34em; }
+  /* categories */
+  .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cat { position: relative; background: var(--card); border: 1px solid transparent; border-radius: 14px; padding: 9px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .cat.new { border-color: var(--blue); }
+  .cat .ico { width: 22px; height: 22px; border-radius: 7px; background: var(--ico); display: grid; place-items: center; color: var(--blue); margin-bottom: 4px; }
+  .cat .ico svg { width: 14px; height: 14px; }
+  .cat strong { font-size: 13px; font-weight: 700; }
+  .cat span { font-size: 11px; color: var(--muted); }
+  .badge { position: absolute; top: 9px; right: 9px; font-size: 9px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 6px; padding: 2px 6px; }
 
-  footer { background: var(--foot); color: var(--foot-fg); font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 24px; }
-  footer .wrap { padding-bottom: calc(24px); }
+  /* cards */
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--card); border-radius: 16px; padding: 10px; display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .card.block { flex-direction: column; align-items: stretch; }
+  .thumb { width: 92px; height: 80px; border-radius: 12px; background: var(--ico); flex: none; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 11px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.wide { width: 100%; height: 170px; }
+  .card .txt { min-width: 0; flex: 1; }
+  .card .txt b { display: block; font-size: 15px; font-weight: 700; }
+  .card .txt small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pill { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; color: #fff; background: var(--green); border-radius: 8px; padding: 2px 8px; }
+  .price { font-size: 14px; font-weight: 700; margin-top: 6px; }
+  .note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; height: 48px; text-align: center; line-height: 48px; margin-top: 12px; }
+  .btn.light { background: var(--ico); color: var(--navy); }
+  .warn { background: var(--amber-bg); color: var(--amber); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
 
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } nav a.link { display: none; } }
-  @media (max-width: 520px) {
-    .hero .wrap { padding-block: 44px 40px; }
-    .search { flex-direction: column; }
-    .search .btn { width: 100%; }
-    h2 { font-size: 24px; }
-    .band .btn { width: 100%; }
-  }
-  @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  /* place detail */
+  .hero-img { width: 100%; height: 200px; border-radius: 18px; background: var(--ico); overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .place-head { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
+  .place-head h1 { margin: 0; font-size: 22px; font-weight: 800; }
+  .info { background: var(--card); border-radius: 16px; padding: 4px 14px; margin-top: 12px; }
+  .info div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .info div:last-child { border-bottom: 0; }
+  .info span { color: var(--muted); }
+  .info b { text-align: right; font-weight: 600; }
+  .info a { color: var(--blue); font-weight: 700; }
+  .sec { margin: 22px 0 10px; font-size: 17px; font-weight: 700; }
+  .prices-note { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
+  .form { background: var(--card); border-radius: 16px; padding: 14px; display: grid; gap: 8px; margin-top: 10px; }
+  .form input { height: 44px; border-radius: 12px; border: 1px solid var(--line); padding: 0 12px; background: var(--bg); font-size: 14px; }
+  .person { display: flex; gap: 10px; align-items: center; }
+  .person .thumb { width: 64px; height: 64px; border-radius: 50%; }
+
+  /* bottom nav */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); height: calc(68px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 20; }
+  nav.tabs .in { max-width: 480px; margin: 0 auto; height: 68px; display: flex; justify-content: space-around; align-items: center; }
+  nav.tabs a { font-size: 11px; font-weight: 500; color: var(--soft); text-align: center; flex: 1; }
+  nav.tabs a.on { color: var(--fg); font-weight: 700; }
+
+  .empty { color: var(--muted); font-size: 14px; background: var(--card); border-radius: 16px; padding: 16px; }
+  .empty a { color: var(--blue); font-weight: 700; }
+  footer { max-width: 480px; margin: 26px auto 0; font-size: 12px; color: var(--muted); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+</head>
+<body>
+<div class="app">
+  <div class="demo">Demo rejimi: ma'lumotlar hamkorlar ko'rishi uchun tayyorlangan va haqiqatga to'g'ri kelmasligi mumkin.</div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Oltinkolliklar bosh sahifa">
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Bosh sahifa">
       <svg viewBox="0 0 28 32" fill="none" aria-hidden="true">
         <path d="M14 1C7 1 1.5 6.3 1.5 12.8c0 8.4 10.2 17.2 11.7 18.4.5.4 1.1.4 1.6 0 1.5-1.2 11.7-10 11.7-18.4C26.5 6.3 21 1 14 1Z" fill="#0369a1"/>
         <path d="M7.5 13c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4M7.5 17c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M8 9.2h12" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
-      Oltinkolliklar
+      <div><b>Oltinkolliklar</b><small>Oltinko'l tumani · 24/7</small></div>
     </a>
-    <nav>
-      <a class="link" href="#bolimlar" data-go="kafe">Kafelar</a>
-      <a class="link" href="#bolimlar" data-go="kommunal">Kommunal</a>
-      <a class="link" href="#bolimlar" data-go="usta">Ustalar</a>
-      <a class="link" href="#bolimlar" data-go="bozor">Bozor</a>
-      <a class="btn tg" href="#" target="_blank" rel="noopener">Telegram bot</a>
-    </nav>
-  </div>
-</header>
+    <button class="bell" type="button" aria-label="Bildirishnomalar">3</button>
+  </header>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Oltinko'l tumani portali</p>
-      <h1>Kerakli xizmat va raqamni 3 soniyada toping</h1>
-      <p class="lead">Tumandagi kafe, kommunal xizmat, usta va e'lonlar bitta joyda. Kuniga 24 soat ochiq.</p>
-      <form class="search" id="searchForm" role="search">
-        <input id="q" type="search" placeholder="Masalan: santexnik, kafe, taksi" autocomplete="off" aria-label="Qidiruv">
-        <button class="btn amber" type="submit">Qidirish</button>
-      </form>
-      <div class="chips">
-        <button class="chip" type="button" data-q="Tez yordam 103">Tez yordam 103</button>
-        <button class="chip" type="button" data-q="Taksi">Taksi</button>
-        <button class="chip" type="button" data-q="aptekalar">24/7 aptekalar</button>
-      </div>
-    </div>
-  </div>
+  <main id="view"></main>
+  <footer>
+    <div>Oltinkolliklar, 2026</div>
+    <div style="margin-top:4px">Savol va takliflar: <span id="contact">@staff797</span></div>
+    <div style="margin-top:8px"><a id="tg" href="#" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Telegram botni ochish</a></div>
+  </footer>
+</div>
 
-  <section class="block" id="bolimlar">
-    <div class="wrap">
-      <h2>Asosiy bo'limlar</h2>
-      <div class="grid" id="grid"></div>
-      <div id="results" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <div class="band">
-    <div class="wrap">
-      <div>
-        <h2>Telegram ichida ham, telefon ekranida ham</h2>
-        <p>Botni oching yoki saytni telefon ish stoliga o'rnating, ilovasiz va yuklanishsiz.</p>
-      </div>
-      <a class="btn white tg" href="#" target="_blank" rel="noopener">Telegram botni ochish</a>
-    </div>
+<nav class="tabs" aria-label="Asosiy menyu">
+  <div class="in">
+    <a href="#/" data-tab="home">Bosh sahifa</a>
+    <a href="#/kat" data-tab="kat">Kategoriya</a>
+    <a href="#/soon/xarita" data-tab="map">Xarita</a>
+    <a href="#/soon/sevimlilar" data-tab="fav">Sevimlilar</a>
+    <a href="#/soon/profil" data-tab="profile">Profil</a>
   </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Oltinkolliklar, 2026</span>
-    <span>Savol va takliflar: <span id="contact">[SIZNING KONTAKTINGIZ]</span></span>
-  </div>
-</footer>
+</nav>
 
 <script>
-  var TELEGRAM_URL = "https://t.me/";
-  var CONTACT = "[SIZNING KONTAKTINGIZ]";
+  // Sozlamalar: bot havolasi va aloqa
+  var TELEGRAM_URL = "https://t.me/oltinkolliklar_uz_bot";
+  var CONTACT = "@staff797";
+  document.getElementById("tg").href = TELEGRAM_URL;
+  document.getElementById("contact").textContent = CONTACT;
 
-  var I = {
+  var P = { // ICONS (chiziqli belgilar, 24x24)
+    home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+    car: '<path d="M3 16v-4l2-5h14l2 5v4M3 16h18M3 16v2M21 16v2"/><circle cx="7" cy="16" r="1.5"/><circle cx="17" cy="16" r="1.5"/>',
+    gov: '<path d="M3 10l9-6 9 6M5 10v9M9 10v9M15 10v9M19 10v9M3 21h18"/>',
+    scissors: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/>',
+    pad: '<path d="M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1h-4l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v2M7 12h2"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
     food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3.5 3.8-3.5 7v3h3.5"/>',
-    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
-    sani: '<circle cx="12" cy="5" r="2"/><path d="M12 9v6m-4-3 4-3 4 3M10 22v-5m4 5v-5"/>',
+    pill: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
+    tool: '<path d="m14 6 4 4M4 20l9-9m2-7a4 4 0 0 1 5 5l-3 3-5-5 3-3Z"/>',
+    heart: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/>',
     bag: '<path d="M6 8h12l-1 12H7L6 8ZM9 8V6a3 3 0 0 1 6 0v2"/>',
     taxi: '<path d="M7 17h10M5 17v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M7 20v-3m10 3v-3M9 10V6h6v4"/>',
-    tool: '<path d="m14 6 4 4M4 20l9-9m2-7a4 4 0 0 1 5 5l-3 3-5-5 3-3Z"/>',
-    job: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>'
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    back: '<path d="M15 6l-6 6 6 6"/>'
   };
-  function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
+  function ico(n, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function telLink(n) { return '<a href="tel:' + n.replace(/\s/g, '') + '">' + esc(n) + '</a>'; }
+
+  // ---------- MA'LUMOTLAR (namuna; haqiqiy emas) ----------
+  var PLACES = {
+    zumrad: { name: "Zumrad Cafe", tag: "24/7", img: null, phone: "+998 50 700 80 41", rows: [["Manzil", "Markaz, Oltinko'l"], ["Ish vaqti", "24 soat"]],
+      menu: [["Osh (plov)", "Guruch, go'sht, sabzi", "35 000 so'm", "osh.jpg"], ["Lag'mon", "Qo'lda cho'zilgan xamir", "30 000 so'm", "lagmon.jpg"], ["Shashlik", "Mol go'shti, 4 dona", "40 000 so'm", "shashlik.jpg"], ["Manti", "Go'shtli, 5 dona", "25 000 so'm", "manti.jpg"], ["Somsa", "Tandirda, go'shtli", "8 000 so'm", "somsa.jpg"]] },
+    oltin: { name: "Oltin Food", tag: "Fast food", logo: "end_oltin_food_logo.png", phone: null, rows: [["Manzil", "Oltinko'l tumani, markaz"], ["Ish vaqti", "08:00 – 03:00"], ["Telefon", "+998 XX XXX XX XX"]],
+      menu: [["Burger", "", "[NARX]", "burger.jpg"], ["Tovuqli lavash", "", "[NARX]", "lavash.jpg"], ["Hot-dog", "", "[NARX]", "hotdog.jpg"], ["Kartoshka fri", "", "[NARX]", "fri.jpg"], ["Tovuq qanotlari", "", "[NARX]", "tovuq.jpg"], ["Pitsa", "", "[NARX]", "pitsa.jpg"], ["Kola", "", "[NARX]", "kola.jpg"]] },
+    milliy: { name: "Milliy taomlar", tag: "Milliy oshxona", logo: "milliy-logo.png", phone: null, rows: [["Manzil", "Oltinko'l tumani, markaz"], ["Ish vaqti", "06:00 – 18:00"], ["Telefon", "+998 XX XXX XX XX"]],
+      menu: [["Osh (plov)", "", "[NARX]", "osh.jpg"], ["Lag'mon", "", "[NARX]", "lagmon.jpg"], ["Shashlik", "", "[NARX]", "shashlik.jpg"], ["Manti", "", "[NARX]", "manti.jpg"], ["Somsa", "", "[NARX]", "somsa.jpg"]] },
+    bilim: { name: "Bilim Markazi", tag: "Ingliz tili, Matematika, IT", phone: null, rows: [["Manzil", "[MANZIL]"], ["Telefon", "[TELEFON]"]],
+      courses: [["Ingliz tili", "3 oy · haftasiga 3 marta", "350 000 so'm"], ["Matematika", "3 oy · haftasiga 3 marta", "300 000 so'm"], ["IT kurslar", "4 oy · haftasiga 2 marta", "400 000 so'm"]],
+      people: [["Ism Familiya", "Ingliz tili"], ["Ism Familiya", "Matematika"], ["Ism Familiya", "IT"]] }
+  };
 
   var CATS = [
-    { id: "kafe", icon: "food", title: "Oshxona va kafelar", desc: "Menyu, telefon, yetkazib berish va lokatsiya.", kw: "kafe restoran choyxona fastfud yetkazib berish menyu ovqat",
-      items: [["Kafe va restoranlar", "Menyu, ish vaqti, yetkazib berish"], ["Choyxonalar", "To'y va oshlar uchun joylar"], ["Fastfud va somsaxonalar", "Tez buyurtma"]] },
-    { id: "kommunal", icon: "bolt", title: "Kommunal va raqamlar", desc: "ETK, gaz, suv dispetcherlari va to'lov havolalari.", kw: "etk elektr gaz suv dispetcher to'lov kommunal svet",
-      items: [["Elektr tarmoqlari", "Dispetcher va avariya xizmati"], ["Gaz xizmati", "Avariya: 104", "104"], ["Suv ta'minoti", "Dispetcher va to'lovlar"]] },
-    { id: "sanit", icon: "sani", title: "Sanitariya va xizmatlar", desc: "Hojatxonalar, avtomoyka va sartaroshxonalar.", kw: "hojatxona avtomoyka moyka sartaroshxona soch xizmat",
-      items: [["Avtomoykalar", "Manzil va narxlar"], ["Sartaroshxonalar", "Erkaklar va ayollar zali"], ["Jamoat hojatxonalari", "Joylashuv xaritasi"]] },
-    { id: "bozor", icon: "bag", title: "Olti Soti Bozor", desc: "Mahalliy buyumlar, mashina va e'lonlar.", kw: "bozor e'lon mashina sotiladi sotuv savdo",
-      items: [["Mahalliy e'lonlar", "Sotiladi va olinadi"], ["Avtomobillar", "Mashina e'lonlari"], ["Ko'chmas mulk", "Uy va yer e'lonlari"]] },
-    { id: "taksi", icon: "taxi", title: "Taksi va kirakash", desc: "Toshkent–Oltinko'l va ichki yo'nalishlar.", kw: "taksi kirakash toshkent yo'nalish transport mashina",
-      items: [["Toshkent–Oltinko'l", "Kunlik reyslar"], ["Tuman ichida taksi", "Tezkor chaqiruv"], ["Yuk tashish", "Gazel va yuk mashinalari"]] },
-    { id: "usta", icon: "tool", title: "Ustalar katalogi", desc: "Santexnik, elektrik, xolodilnik va qurilish ustalari.", kw: "usta santexnik elektrik xolodilnik qurilish remont payvandchi",
-      items: [["Santexniklar", "Quvur, kran, kanalizatsiya"], ["Elektriklar", "Simlar, rozetka, hisoblagich"], ["Xolodilnik va maishiy texnika", "Ta'mirlash"], ["Qurilish ustalari", "Pardoz, tom, payvand"]] },
-    { id: "ish", icon: "job", title: "Bandlik va vakansiya", desc: "Bo'sh ish o'rinlari va rezyumelar.", kw: "ish vakansiya bandlik rezyume ishchi",
-      items: [["Bo'sh ish o'rinlari", "Tuman korxonalaridan"], ["Rezyumelar", "Ish qidiruvchilar"]] },
-    { id: "favqulodda", icon: "plus", title: "Favqulodda xizmatlar", desc: "Tez yordam 103, 24/7 aptekalar va Open Budget.", kw: "tez yordam 103 102 101 104 apteka dorixona open budget favqulodda",
-      items: [["Tez yordam", "Bepul, kuniga 24 soat", "103"], ["Politsiya", "Tezkor yordam", "102"], ["O't o'chirish", "Yong'in xavfsizligi", "101"], ["Gaz avariya", "Gaz xizmati", "104"], ["24/7 aptekalar", "Tungi dorixonalar ro'yxati"], ["Open Budget", "Ovoz berish va loyihalar"]] }
+    { id: "uy", title: "Uy-joy va ijara", sub: "Sotish, ijara, yer", icon: "home", items: [
+      { name: "Yashash xonasi, 3 xonali", sub: "Oltinko'l tumani · sotiladi", price: "[NARX]", img: "uy-1-mehmonxona.jpg" },
+      { name: "Ko'p qavatli bino, 2 xonali", sub: "Oltinko'l tumani · ijaraga", price: "[NARX] / oy", img: "uy-2-kopqavatli.jpg" },
+      { name: "Garajli ikki qavatli uy", sub: "Oltinko'l tumani · sotiladi", price: "[NARX]", img: "uy-3-garajli.jpg" },
+      { name: "Bir qavatli hovli uyi", sub: "Oltinko'l tumani · ijaraga", price: "[NARX] / oy", img: "uy-4-hovli.jpg" }], sample: true },
+    { id: "avto", title: "Avtomobil", sub: "Oldi-sotdi", icon: "car", soon: "Avtomobil e'lonlari tez kunda." },
+    { id: "davlat", title: "Davlat xizmatlari", sub: "Hokimlik, DXM, notarius", icon: "gov", warn: "Bu sahifa rasmiy davlat sayti emas. Ma'lumotlar tekshirilmoqda.", items: [
+      { name: "Tuman hokimligi", sub: "[MANZIL]", price: "[TELEFON]" }, { name: "Bank filiallari", sub: "[MANZIL]", price: "[TELEFON]" },
+      { name: "Davlat xizmatlari markazi (DXM)", sub: "[MANZIL]", price: "[TELEFON]" }, { name: "Notarial idoralar", sub: "[MANZIL]", price: "[TELEFON]" },
+      { name: "Soliq idorasi", sub: "[MANZIL]", price: "[TELEFON]" }, { name: "Maktablar va bog'chalar", sub: "[MANZIL]", price: "[TELEFON]" }], sample: true },
+    { id: "sartarosh", title: "Sartarosh va go'zallik", sub: "Salon, sartarosh", icon: "scissors", items: [
+      { name: "Ism Familiya", sub: "Soch olish, soqol · Sartarosh", btn: "Yozilish" },
+      { name: "Ism Familiya", sub: "Zamonaviy soch turmagi", btn: "Yozilish" }], sample: true },
+    { id: "sport", title: "Sport va mini stadion", sub: "Mini-futbol, zal", icon: "ball", items: [
+      { name: "Mini-futbol maydoni", sub: "Sun'iy maysa · 1 soat", price: "[NARX]", img: "mini-futbol.jpg" },
+      { name: "Sport zali", sub: "Trenajyorlar · 1 soat", price: "[NARX]", img: "sport-zal.jpg" },
+      { name: "Voleybol maydoni", sub: "Ochiq maydon · 1 soat", price: "[NARX]", img: "voleybol.jpg" }], sample: true, book: true },
+    { id: "gaming", title: "Gaming zonalar", sub: "Kompyuter, PlayStation", icon: "pad", items: [
+      { name: "Kompyuter klub", sub: "Kompyuterlar zali · 1 soat", price: "[NARX]", img: "kompyuter-klub.jpg" },
+      { name: "PlayStation zona", sub: "Konsollar · 1 soat", price: "[NARX]", img: "playstation.jpg" }], sample: true, book: true },
+    { id: "talim", title: "Ta'lim", sub: "O'quv markazlari", icon: "cap", items: [
+      { name: "Bilim Markazi", sub: "Ingliz tili, Matematika, IT", place: "bilim" }], sample: true, isNew: false },
+    { id: "kafe", title: "Kafe va ovqatlanish", sub: "Kafe, fast food, milliy taom", icon: "food", items: [
+      { name: "Zumrad Cafe", sub: "Kafe · Markaz, Oltinko'l", place: "zumrad", pill: "24/7" },
+      { name: "Oltin Food", sub: "Fast food · 08:00–03:00", place: "oltin", img: "end_oltin_food_logo.png" },
+      { name: "Milliy taomlar", sub: "Milliy oshxona · 06:00–18:00", place: "milliy", img: "milliy-logo.png" }], sample: true },
+    { id: "dorixona", title: "Dorixonalar", sub: "Apteka, 24/7", icon: "pill", items: [
+      { name: "Apteka (24/7 dorixona)", sub: "Dori-darmon, tunda ham · 24/7", img: "ochiq-apteka.png" },
+      { name: "24/7 do'kon (market)", sub: "Oziq-ovqat, kundalik mahsulot · 24/7", img: "ochiq-dokon.png" },
+      { name: "Benzin quyish shoxobchasi", sub: "Yoqilg'i, narx tablosi · 24/7", img: "ochiq-benzin.png" }], sample: true },
+    { id: "ustalar", title: "Ustalar", sub: "Elektrik, santexnik", icon: "tool", items: [
+      { name: "Elektrik", sub: "Usta · Ism Familiya", img: "elektrik.jpg", btn: "Qo'ng'iroq qilish" },
+      { name: "Santexnik", sub: "Usta · Ism Familiya", img: "santexnik.jpg", btn: "Qo'ng'iroq qilish" },
+      { name: "Ta'mirlash", sub: "Usta · Ism Familiya", img: "tamirlash.jpg", btn: "Qo'ng'iroq qilish" },
+      { name: "Qurilish", sub: "Usta · Ism Familiya", img: "qurilish.jpg", btn: "Qo'ng'iroq qilish" }], sample: true },
+    { id: "toy", title: "To'y va tadbir", sub: "To'yxona, foto-video, bezak, musiqa", icon: "heart", isNew: true, soon: "To'y va tadbir xizmatlari tez kunda." },
+    { id: "savdo", title: "Savdo va e'lonlar", sub: "Do'kon, bozor", icon: "bag", items: [
+      { name: "Novvoyxona va kafe", sub: "Fasad · namuna nomi", img: "dokon-1.jpg" },
+      { name: "Oziq-ovqat do'koni", sub: "Ichki ko'rinish", img: "dokon-2.jpg" },
+      { name: "Kiyim-kechak do'koni", sub: "Fasad · namuna nomi", img: "dokon-3.jpg" },
+      { name: "Bekat mini-market", sub: "Kundalik xaridlar", img: "dokon-4.jpg" },
+      { name: "Bekat mini-market", sub: "Non, ichimlik, muzqaymoq", img: "dokon-5.jpg" },
+      { name: "Bekat mini-market", sub: "Oziq-ovqat, non, sut", img: "dokon-6.jpg" }], sample: true },
+    { id: "transport", title: "Transport", sub: "Taksi, kuryer", icon: "taxi", items: [
+      { name: "Taksi · Chevrolet Cobalt (oq)", sub: "Haydovchi ismi · 24 soat · Oltinko'l", phone: "+998 50 700 80 41", btn: "Buyurtma berish" }], sample: true },
+    { id: "dam", title: "Dam olish va boshqa", sub: "Dam olish maskanlari, jamoat joylari", icon: "sun", isNew: true, soon: "Dam olish maskanlari tez kunda." }
   ];
+  var SOON = { xarita: "Xarita", sevimlilar: "Sevimlilar", profil: "Profil" };
 
-  var grid = document.getElementById("grid");
-  var results = document.getElementById("results");
-  var q = document.getElementById("q");
-  var active = null;
-
-  grid.innerHTML = CATS.map(function (c) {
-    return '<button class="card" type="button" data-id="' + c.id + '" aria-pressed="false">' +
-      '<span class="ico">' + icon(c.icon) + '</span><h3>' + c.title + '</h3><p>' + c.desc + '</p></button>';
-  }).join("");
-
-  function itemHTML(it) {
-    var h = '<li class="item"><b>' + it[0] + '</b><span>' + it[1] + '</span>';
-    if (it[2]) h += '<a class="tel" href="tel:' + it[2] + '">' + it[2] + '</a>';
-    else h += '<span class="tag">Raqamlar botda to\'planmoqda</span>';
-    return h + '</li>';
+  // ---------- SAHIFALAR ----------
+  var view = document.getElementById("view");
+  function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return null; }
+  function setTab(name) {
+    document.querySelectorAll("nav.tabs a").forEach(function (a) { a.classList.toggle("on", a.dataset.tab === name); });
+  }
+  function catCard(c) {
+    return '<a class="cat' + (c.isNew ? ' new' : '') + '" href="#/k/' + c.id + '">' + (c.isNew ? '<span class="badge">Yangi</span>' : '') +
+      '<span class="ico">' + ico(c.icon) + '</span><strong>' + esc(c.title) + '</strong><span>' + esc(c.sub) + '</span></a>';
+  }
+  function itemCard(it, cat) {
+    var thumb = '<div class="thumb">' + (it.img ? '<img src="img/' + it.img + '" alt="' + esc(it.name) + '" loading="lazy">' : 'Foto') + '</div>';
+    var pill = it.pill ? '<span class="pill">' + it.pill + '</span>' : '';
+    var sample = cat && cat.sample ? '<span class="note">Namuna ma\'lumot · hamkor emas</span>' : '';
+    var price = it.price ? '<div class="price">' + esc(it.price) + '</div>' : '';
+    var btn = it.btn ? '<span class="btn light" style="height:36px;line-height:36px;margin:8px 0 0;font-size:13px">' + esc(it.btn) + '</span>' : '';
+    var inner = '<div class="txt"><b>' + esc(it.name) + '</b><small>' + esc(it.sub || '') + '</small>' + pill + price + sample + btn + '</div>';
+    if (it.place) return '<a class="card" href="#/p/' + it.place + '">' + thumb + inner + '</a>';
+    return '<div class="card">' + thumb + inner + '</div>';
   }
 
-  function show(title, items, showAll) {
-    var body = items.length
-      ? '<ul class="list">' + items.map(itemHTML).join("") + '</ul>'
-      : '<p class="empty">Hech narsa topilmadi. <a class="tg" href="#" target="_blank" rel="noopener">Telegram botda so\'rab ko\'ring</a> yoki boshqa so\'z bilan qidiring.</p>';
-    results.innerHTML = '<div class="panel"><div class="panel-head"><h3>' + title + '</h3>' +
-      '<button type="button" id="clear">Yopish</button></div>' + body + '</div>';
-    wireTg();
-    document.getElementById("clear").onclick = reset;
-    results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  function renderHome(q) {
+    setTab("home");
+    var query = (q || "").trim().toLowerCase();
+    var html = '<div class="hero"><div><h1>Tuman xizmatlari<br>bir joyda</h1><p>Kafe, usta, taksi, o\'quv markaz</p></div><div class="tag-sample">Namuna ma\'lumot</div></div>';
+    html = '<input class="search" id="q" type="search" placeholder="Xizmat yoki oshxona qidirish..." aria-label="Qidiruv" value="' + esc(q || "") + '" style="margin-top:14px">' + html;
+    if (query) return renderSearch(html, query);
+    html += '<div class="head"><h2>Kategoriyalar</h2><a href="#/kat">Barchasi</a></div>';
+    html += '<div class="cats">' + CATS.slice(0, 14).map(catCard).join("") + '</div>';
+    html += '<div class="head"><h2>Yangi e\'lonlar</h2></div><div class="list">' +
+      itemCard(CATS[7].items[0], CATS[7]) + itemCard(CATS[7].items[1], CATS[7]) + '</div>';
+    view.innerHTML = html;
+    bindSearch();
   }
 
-  function mark() {
-    var cards = grid.querySelectorAll(".card");
-    for (var i = 0; i < cards.length; i++) cards[i].setAttribute("aria-pressed", cards[i].dataset.id === active ? "true" : "false");
-  }
-  function reset() { active = null; results.innerHTML = ""; mark(); }
-
-  function openCat(id) {
-    var c = CATS.filter(function (x) { return x.id === id; })[0];
-    if (!c) return;
-    if (active === id) { reset(); return; }
-    active = id; mark();
-    show(c.title, c.items);
-  }
-
-  function norm(s) { return s.toLowerCase().replace(/[‘’`´ʻʼ]/g, "'").trim(); }
-
-  function search(text) {
-    var t = norm(text);
-    if (!t) { reset(); return; }
-    active = null; mark();
-    var words = t.split(/\s+/);
-    var out = [];
+  function renderSearch(head, query) {
+    var words = query.toLowerCase().split(/\s+/);
+    var cats = [], items = [];
     CATS.forEach(function (c) {
-      var catHay = norm(c.title + " " + c.desc + " " + c.kw);
-      c.items.forEach(function (it) {
-        var hay = norm(it.join(" ")) + " " + catHay;
-        if (words.every(function (w) { return hay.indexOf(w) !== -1; })) out.push(it);
+      var hay = (c.title + " " + c.sub).toLowerCase();
+      if (words.every(function (w) { return hay.indexOf(w) !== -1; })) cats.push(c);
+      (c.items || []).forEach(function (it) {
+        var h = (c.title + " " + it.name + " " + (it.sub || "")).toLowerCase();
+        if (words.every(function (w) { return h.indexOf(w) !== -1; })) items.push([it, c]);
       });
     });
-    var seen = {}; out = out.filter(function (it) { var k = it[0]; if (seen[k]) return false; seen[k] = 1; return true; });
-    show("Qidiruv natijalari: " + text.replace(/</g, "&lt;"), out);
+    var body = '';
+    if (cats.length) body += '<div class="head"><h2>Bo\'limlar</h2></div><div class="cats">' + cats.map(catCard).join("") + '</div>';
+    if (items.length) body += '<div class="head"><h2>Natijalar</h2></div><div class="list">' + items.map(function (x) { return itemCard(x[0], x[1]); }).join("") + '</div>';
+    if (!cats.length && !items.length) body = '<div class="empty" style="margin-top:14px">Hech narsa topilmadi. <a href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Telegram botda so\'rab ko\'ring</a>.</div>';
+    view.innerHTML = head + body;
+    bindSearch();
+  }
+  function bindSearch() {
+    var inp = document.getElementById("q");
+    if (!inp) return;
+    inp.addEventListener("input", function () { renderHome(inp.value); document.getElementById("q").focus(); });
   }
 
-  grid.addEventListener("click", function (e) {
-    var b = e.target.closest(".card"); if (b) openCat(b.dataset.id);
-  });
-  document.getElementById("searchForm").addEventListener("submit", function (e) { e.preventDefault(); search(q.value); });
-  document.querySelectorAll(".chip").forEach(function (b) {
-    b.addEventListener("click", function () { q.value = b.dataset.q; search(b.dataset.q); });
-  });
-  document.querySelectorAll("nav a[data-go]").forEach(function (a) {
-    a.addEventListener("click", function () { var id = a.dataset.go; active = null; setTimeout(function () { openCat(id); }, 0); });
-  });
+  function renderAll() {
+    setTab("kat");
+    view.innerHTML = '<div class="page-title">Kategoriyalar</div><div class="page-sub">Oltinko\'l tumani · 14 ta bo\'lim</div><div class="cats">' + CATS.map(catCard).join("") + '</div>';
+  }
 
-  function wireTg() { document.querySelectorAll(".tg").forEach(function (a) { a.href = TELEGRAM_URL; }); }
-  wireTg();
-  document.getElementById("contact").textContent = CONTACT;
+  function renderCat(id) {
+    var c = catById(id);
+    if (!c) return renderHome();
+    setTab("kat");
+    var html = '<a class="back" href="#/kat">' + ico("back") + ' Kategoriyalar</a>' +
+      '<div class="page-title">' + esc(c.title) + '</div><div class="page-sub">' + esc(c.sub) + '</div>';
+    if (c.warn) html += '<div class="warn">' + esc(c.warn) + '</div>';
+    if (c.soon) {
+      html += '<div class="empty">' + esc(c.soon) + ' Hozircha <a href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Telegram bot</a> orqali so\'rang.</div>';
+    } else {
+      html += '<div class="list">' + c.items.map(function (it) { return itemCard(it, c); }).join("") + '</div>';
+      if (c.book) html += '<a class="btn" href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Band qilish</a>';
+    }
+    view.innerHTML = html;
+  }
+
+  function renderPlace(id) {
+    var p = PLACES[id];
+    if (!p) return renderHome();
+    setTab("kat");
+    var heroImg = p.logo ? '<img src="img/' + p.logo + '" alt="' + esc(p.name) + ' logotipi">' : 'Rasm joyi';
+    var html = '<a class="back" href="#/kat">' + ico("back") + ' Orqaga</a>' +
+      '<div class="hero-img">' + heroImg + '</div>' +
+      '<div class="place-head"><h1>' + esc(p.name) + '</h1>' + (p.tag === "24/7" ? '<span class="pill">24/7</span>' : '') + '</div>' +
+      '<div class="note" style="margin-top:0">' + esc(p.tag) + ' · Namuna ma\'lumot · hamkor emas</div>' +
+      '<div class="info">' + p.rows.map(function (r) {
+        var v = r[0] === "Telefon" && p.phone ? telLink(p.phone) : esc(r[1]);
+        return '<div><span>' + esc(r[0]) + '</span><b>' + v + '</b></div>';
+      }).join("") + '</div>';
+    if (p.menu) {
+      html += '<div class="sec">Menyu</div>';
+      if (id === "zumrad") html += '<div class="prices-note">Narxlar namuna</div>';
+      html += '<div class="list">' + p.menu.map(function (m) {
+        return '<div class="card"><div class="thumb">' + (m[3] ? '<img src="img/' + m[3] + '" alt="' + esc(m[0]) + '" loading="lazy">' : 'Foto') + '</div>' +
+          '<div class="txt"><b>' + esc(m[0]) + '</b><small>' + esc(m[1]) + '</small><div class="price">' + esc(m[2]) + '</div></div></div>';
+      }).join("") + '</div>';
+    }
+    if (p.courses) {
+      html += '<div class="sec">Darslar</div><div class="list">' + p.courses.map(function (c) {
+        return '<div class="card"><div class="txt"><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small><div class="price">' + esc(c[2]) + '</div></div></div>';
+      }).join("") + '</div>';
+      html += '<div class="sec">Ustozlar</div><div class="list">' + p.people.map(function (t) {
+        return '<div class="card"><div class="thumb">Foto</div><div class="txt"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div></div>';
+      }).join("") + '</div>';
+      html += '<div class="sec">Yozilish</div><form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'Qabul qilindi (demo)\'">' +
+        '<input placeholder="Ism" aria-label="Ism"><input placeholder="Telefon" aria-label="Telefon">' +
+        '<button class="btn" type="submit">Yozilish</button></form>';
+    }
+    if (p.phone) html += '<a class="btn" href="tel:' + p.phone.replace(/\s/g, '') + '">Qo\'ng\'iroq qilish</a>';
+    if (id === "taksi") html += '';
+    view.innerHTML = html;
+  }
+
+  function renderSoon(name) {
+    setTab(name === "xarita" ? "map" : name === "sevimlilar" ? "fav" : "profile");
+    view.innerHTML = '<a class="back" href="#/">' + ico("back") + ' Bosh sahifa</a>' +
+      '<div class="page-title">' + esc(SOON[name] || "Bo'lim") + '</div>' +
+      '<div class="empty" style="margin-top:12px">Bu bo\'lim tez kunda ishga tushadi. Hozircha <a href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Telegram bot</a> orqali foydalaning.</div>';
+  }
+
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "");
+    var parts = h.split("/");
+    window.scrollTo(0, 0);
+    if (h === "" ) return renderHome();
+    if (parts[0] === "kat") return renderAll();
+    if (parts[0] === "k") {
+      var c = catById(parts[1]);
+      if (c && c.soon) return renderCat(parts[1]);
+      return renderCat(parts[1]);
+    }
+    if (parts[0] === "p") return renderPlace(parts[1]);
+    if (parts[0] === "soon") return renderSoon(parts[1]);
+    renderHome();
+  }
+  window.addEventListener("hashchange", route);
+  route();
 </script>
+</body>
+</html>
