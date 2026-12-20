@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2D52">
 <title>Oltinkolliklar</title>
-<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -173,15 +172,15 @@
 
   // ---------- MA'LUMOTLAR (namuna; haqiqiy emas) ----------
   var PLACES = {
-    zumrad: { name: "Zumrad Cafe", tag: "24/7", img: null, phone: "+998 50 700 80 41", rows: [["Manzil", "Markaz, Oltinko'l"], ["Ish vaqti", "24 soat"]],
+    zumrad: { name: "Zumrad Cafe", tag: "24/7", img: "kafe-fasad.jpg", gallery: "kafe-interyer.jpg", phone: "+998 50 700 80 41", rows: [["Manzil", "Markaz, Oltinko'l"], ["Ish vaqti", "24 soat"]],
       menu: [["Osh (plov)", "Guruch, go'sht, sabzi", "35 000 so'm", "osh.jpg"], ["Lag'mon", "Qo'lda cho'zilgan xamir", "30 000 so'm", "lagmon.jpg"], ["Shashlik", "Mol go'shti, 4 dona", "40 000 so'm", "shashlik.jpg"], ["Manti", "Go'shtli, 5 dona", "25 000 so'm", "manti.jpg"], ["Somsa", "Tandirda, go'shtli", "8 000 so'm", "somsa.jpg"]] },
     oltin: { name: "Oltin Food", tag: "Fast food", logo: "end_oltin_food_logo.png", phone: null, rows: [["Manzil", "Oltinko'l tumani, markaz"], ["Ish vaqti", "08:00 – 03:00"], ["Telefon", "+998 XX XXX XX XX"]],
       menu: [["Burger", "", "[NARX]", "burger.jpg"], ["Tovuqli lavash", "", "[NARX]", "lavash.jpg"], ["Hot-dog", "", "[NARX]", "hotdog.jpg"], ["Kartoshka fri", "", "[NARX]", "fri.jpg"], ["Tovuq qanotlari", "", "[NARX]", "tovuq.jpg"], ["Pitsa", "", "[NARX]", "pitsa.jpg"], ["Kola", "", "[NARX]", "kola.jpg"]] },
     milliy: { name: "Milliy taomlar", tag: "Milliy oshxona", logo: "milliy-logo.png", phone: null, rows: [["Manzil", "Oltinko'l tumani, markaz"], ["Ish vaqti", "06:00 – 18:00"], ["Telefon", "+998 XX XXX XX XX"]],
       menu: [["Osh (plov)", "", "[NARX]", "osh.jpg"], ["Lag'mon", "", "[NARX]", "lagmon.jpg"], ["Shashlik", "", "[NARX]", "shashlik.jpg"], ["Manti", "", "[NARX]", "manti.jpg"], ["Somsa", "", "[NARX]", "somsa.jpg"]] },
-    bilim: { name: "Bilim Markazi", tag: "Ingliz tili, Matematika, IT", phone: null, rows: [["Manzil", "[MANZIL]"], ["Telefon", "[TELEFON]"]],
+    bilim: { name: "Bilim Markazi", tag: "Ingliz tili, Matematika, IT", img: "oquv-banner.jpg", phone: null, rows: [["Manzil", "[MANZIL]"], ["Telefon", "[TELEFON]"]],
       courses: [["Ingliz tili", "3 oy · haftasiga 3 marta", "350 000 so'm"], ["Matematika", "3 oy · haftasiga 3 marta", "300 000 so'm"], ["IT kurslar", "4 oy · haftasiga 2 marta", "400 000 so'm"]],
-      people: [["Ism Familiya", "Ingliz tili"], ["Ism Familiya", "Matematika"], ["Ism Familiya", "IT"]] }
+      people: [["Ism Familiya", "Ingliz tili", "ustoz-1.jpg"], ["Ism Familiya", "Matematika", "ustoz-2.jpg"], ["Ism Familiya", "IT", "ustoz-3.jpg"]] }
   };
 
   var CATS = [
@@ -206,9 +205,9 @@
       { name: "Kompyuter klub", sub: "Kompyuterlar zali · 1 soat", price: "[NARX]", img: "kompyuter-klub.jpg" },
       { name: "PlayStation zona", sub: "Konsollar · 1 soat", price: "[NARX]", img: "playstation.jpg" }], sample: true, book: true },
     { id: "talim", title: "Ta'lim", sub: "O'quv markazlari", icon: "cap", items: [
-      { name: "Bilim Markazi", sub: "Ingliz tili, Matematika, IT", place: "bilim" }], sample: true, isNew: false },
+      { name: "Bilim Markazi", sub: "Ingliz tili, Matematika, IT", place: "bilim", img: "oquv-1.jpg" }], sample: true, isNew: false },
     { id: "kafe", title: "Kafe va ovqatlanish", sub: "Kafe, fast food, milliy taom", icon: "food", items: [
-      { name: "Zumrad Cafe", sub: "Kafe · Markaz, Oltinko'l", place: "zumrad", pill: "24/7" },
+      { name: "Zumrad Cafe", sub: "Kafe · Markaz, Oltinko'l", place: "zumrad", pill: "24/7", img: "kafe-fasad.jpg" },
       { name: "Oltin Food", sub: "Fast food · 08:00–03:00", place: "oltin", img: "end_oltin_food_logo.png" },
       { name: "Milliy taomlar", sub: "Milliy oshxona · 06:00–18:00", place: "milliy", img: "milliy-logo.png" }], sample: true },
     { id: "dorixona", title: "Dorixonalar", sub: "Apteka, 24/7", icon: "pill", items: [
@@ -318,7 +317,9 @@
     var p = PLACES[id];
     if (!p) return renderHome();
     setTab("kat");
-    var heroImg = p.logo ? '<img src="img/' + p.logo + '" alt="' + esc(p.name) + ' logotipi">' : 'Rasm joyi';
+    var heroFile = p.img || p.logo;
+    var heroImg = heroFile ? '<img src="img/' + heroFile + '" alt="' + esc(p.name) + '">' : 'Rasm joyi';
+    if (p.gallery) heroImg += '</div><div class="hero-img" style="margin-top:10px;height:150px"><img src="img/' + p.gallery + '" alt="' + esc(p.name) + ' interyeri">';
     var html = '<a class="back" href="#/kat">' + ico("back") + ' Orqaga</a>' +
       '<div class="hero-img">' + heroImg + '</div>' +
       '<div class="place-head"><h1>' + esc(p.name) + '</h1>' + (p.tag === "24/7" ? '<span class="pill">24/7</span>' : '') + '</div>' +
@@ -340,14 +341,13 @@
         return '<div class="card"><div class="txt"><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small><div class="price">' + esc(c[2]) + '</div></div></div>';
       }).join("") + '</div>';
       html += '<div class="sec">Ustozlar</div><div class="list">' + p.people.map(function (t) {
-        return '<div class="card"><div class="thumb">Foto</div><div class="txt"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div></div>';
+        return '<div class="card"><div class="thumb">' + (t[2] ? '<img src="img/' + t[2] + '" alt="' + esc(t[1]) + ' ustozi" loading="lazy">' : 'Foto') + '</div><div class="txt"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div></div>';
       }).join("") + '</div>';
       html += '<div class="sec">Yozilish</div><form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'Qabul qilindi (demo)\'">' +
         '<input placeholder="Ism" aria-label="Ism"><input placeholder="Telefon" aria-label="Telefon">' +
         '<button class="btn" type="submit">Yozilish</button></form>';
     }
     if (p.phone) html += '<a class="btn" href="tel:' + p.phone.replace(/\s/g, '') + '">Qo\'ng\'iroq qilish</a>';
-    if (id === "taksi") html += '';
     view.innerHTML = html;
   }
 
